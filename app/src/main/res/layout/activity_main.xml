@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/backgroundDark"
+    tools:context=".MainActivity">
+
+    <!-- ENCABEZADO -->
+    <LinearLayout
+        android:id="@+id/headerLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="24dp"
+        android:layout_marginHorizontal="24dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_light"
+            app:tint="@color/colorPrimary"
+            android:layout_marginEnd="8dp" />
+
+        <TextView
+            android:id="@+id/luxLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nivel de luz"
+            android:textColor="@color/textSecondary"
+            android:textSize="14sp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/luxValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 lux"
+            android:textColor="@color/textPrimary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- Barra de nivel -->
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/luxBar"
+        android:layout_width="0dp"
+        android:layout_height="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginHorizontal="24dp"
+        app:layout_constraintTop_toBottomOf="@id/headerLayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:trackColor="#202020"
+        app:indicatorColor="@color/colorPrimary" />
+
+    <!-- Círculo central -->
+    <View
+        android:id="@+id/circleView"
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:layout_marginTop="80dp"
+        android:background="@drawable/circle_glow_off"
+        app:layout_constraintTop_toBottomOf="@id/luxBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Panel inferior -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/controlCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        app:cardCornerRadius="24dp"
+        app:cardBackgroundColor="#151517"
+        app:cardElevation="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Automático -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_moon"
+                    app:tint="@color/colorPrimary"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/autoLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Automático"
+                    android:textColor="@color/textPrimary"
+                    android:textSize="16sp" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/autoSwitch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    app:thumbTint="@color/switchThumb"
+                    app:trackTint="@color/switchTrack" />
+            </LinearLayout>
+
+            <!-- Umbral -->
+            <TextView
+                android:id="@+id/umbralLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Umbral"
+                android:textColor="@color/textPrimary"
+                android:textSize="14sp"
+                android:layout_marginTop="16dp" />
+
+            <!-- Slider -->
+            <com.google.android.material.slider.Slider
+                android:id="@+id/thresholdSeek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:valueFrom="0"
+                android:valueTo="1000"
+                android:value="10"
+                app:thumbTint="@color/sliderActive"
+                app:thumbStrokeColor="@color/sliderActive"
+                app:thumbStrokeWidth="1dp"
+                app:trackColorActive="@color/sliderActive"
+                app:trackColorInactive="@color/sliderInactive"
+                app:haloColor="@color/sliderActive" />
+
+
+
+            <TextView
+                android:id="@+id/hysteresisLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Histéresis: 5 lux"
+                android:textColor="@color/textSecondary"
+                android:textSize="13sp"
+                android:layout_marginTop="8dp"
+                android:layout_gravity="center_horizontal" />
+
+            <!-- Botón cálido, pequeño y redondeado -->
+            <Button
+                android:id="@+id/torchButton"
+                android:layout_width="160dp"
+                android:layout_height="45dp"
+                android:text="Encender"
+                android:textColor="@color/buttonText"
+                android:background="@drawable/rounded_button"
+                android:layout_gravity="center"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp" />
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
